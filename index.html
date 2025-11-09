@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> FLAMES - Love Compatibility Game</title>
+  <link rel="icon" href="./image/EMlogo.png">
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+      <div class="shape shape-7"></div>
+      <div class="shape shape-8"></div>
+    </div>
+    <div class="particles">
+      <div class="particle particle-1"></div>
+      <div class="particle particle-2"></div>
+      <div class="particle particle-3"></div>
+      <div class="particle particle-4"></div>
+      <div class="particle particle-5"></div>
+      <div class="particle particle-6"></div>
+      <div class="particle particle-7"></div>
+      <div class="particle particle-8"></div>
+      <div class="particle particle-9"></div>
+      <div class="particle particle-10"></div>
+    </div>
+  </div>
+
+  <!-- Landing Page -->
+  <div id="landing-page" class="page-container">
+    <!-- Header Section -->
+    <header class="header-section">
+      <div class="container">
+        <div class="title-with-logo">
+          <div class="logo-title-row">
+            <img src="./image/EMlogo.png" alt="EM Logo" class="em-logo-img">
+            <h1 class="main-title">💕 FLAMES 💕</h1>
+          </div>
+          <p class="subtitle">Discover Your Love Compatibility</p>
+        </div>
+        
+        <!-- Header Grid -->
+        <div class="header-grid">
+          <!-- Description -->
+          <div class="header-card">
+            <h3>🎮 What is FLAMES?</h3>
+            <p>FLAMES is a fun love compatibility game that determines the relationship between two people based on their names. Discover if you're meant to be friends, lovers, or something more!</p>
+          </div>
+          
+          <!-- How It Works -->
+          <div class="header-card">
+            <h3>🔍 How It Works</h3>
+            <p>Simply enter two names, and our algorithm will eliminate common letters between them. The remaining letters are used to calculate your relationship type: <strong>Friend, Love, Affection, Marriage, Enemy, or Sibling!</strong></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Section -->
+    <main class="login-section">
+      <div class="container">
+        <div class="auth-container">
+          <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+          </div>
+          
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form active">
+            <h2>Welcome Back! 💖</h2>
+            <div class="form-group">
+              <input type="email" id="login-email" placeholder="Enter your email" required>
+              <i class="fas fa-envelope input-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" id="login-password" placeholder="Enter your password" required>
+              <i class="fas fa-lock input-icon"></i>
+            </div>
+            <button type="submit" class="auth-btn">
+              <i class="fas fa-heart"></i>
+              <span>Login & Play</span>
+            </button>
+          </form>
+          
+          <!-- Signup Form -->
+          <form id="signup-form" class="auth-form">
+            <h2>Join the Fun! ✨</h2>
+            <div class="form-group">
+              <input type="email" id="signup-email" placeholder="Enter your email" required>
+              <i class="fas fa-envelope input-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" id="signup-password" placeholder="Create a password" required>
+              <i class="fas fa-lock input-icon"></i>
+            </div>
+            <div class="form-group">
+              <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+              <i class="fas fa-shield-alt input-icon"></i>
+            </div>
+            <button type="submit" class="auth-btn">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up & Play</span>
+            </button>
+          </form>
+          
+          <div id="auth-message" class="auth-message"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Game Page -->
+  <div id="game-page" class="page-container hidden">
+    <!-- Top Bar with User Info -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="user-info">
+          <span id="user-email" class="user-email"></span>
+          <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Section -->
+  <header class="header-section">
+    <div class="container">
+      <div class="title-with-logo">
+        <div class="logo-title-row">
+          <img src="./image/EMlogo.png" alt="EM Logo" class="em-logo-img">
+          <h1 class="main-title">💕 FLAMES Game 💕</h1>
+        </div>
+      </div>
+      
+      <!-- Single header card layout -->
+      <div class="header-grid single-card">
+        <!-- Developed By -->
+        <div class="header-card fade-in-up">
+          <h3>👩‍💻 Developed By</h3>
+          <p>Created with love by <strong>Eesha Mishra</strong> - a passionate developer who believes in spreading joy through fun, interactive experiences. Hope you enjoy playing!</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Game Section -->
+  <main class="game-section">
+    <div class="container">
+      <div class="game-container">
+        <h2 class="game-title">� Find Your Relationship 💖</h2>
+        
+        <div class="input-section">
+          <div class="input-group">
+            <label for="name1">First Name</label>
+            <input type="text" id="name1" placeholder="Enter first name..." maxlength="20">
+          </div>
+          
+          <div class="heart-connector">
+            <i class="fas fa-heart"></i>
+          </div>
+          
+          <div class="input-group">
+            <label for="name2">Second Name</label>
+            <input type="text" id="name2" placeholder="Enter second name..." maxlength="20">
+          </div>
+        </div>
+
+        <button class="check-btn" onclick="calculateFlames()">
+          <i class="fas fa-magic"></i>
+          <span>Find Relationship 💕</span>
+        </button>
+
+        <div id="result-container" class="result-container">
+          <div id="result" class="result-text"></div>
+          <div id="result-emoji" class="result-emoji"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  </div>
+
+  <!-- Footer (shared across pages) -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.instagram.com/cute_princess5371/profilecard/?igsh=Y3RldTlzeG1pdDI5" target="_blank" class="social-link instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/eesha-mishra-7712582b1" target="_blank" class="social-link linkedin">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://t.me/cute_princess28" target="_blank" class="social-link telegram">
+          <i class="fab fa-telegram"></i>
+        </a>
+        <a href="https://github.com/eesha-mishra28" target="_blank" class="social-link github">
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+      <div class="footer-text">
+        <p>&copy; 2025 Made with 💖 by Eesha Mishra</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
